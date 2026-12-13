@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Floorplan Studio — 3D walk-through & interior designer</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">▦</span><b>Floorplan Studio</b></div>
+    <input id="planName" class="plan-name" spellcheck="false" />
+    <div class="menu">
+      <button data-act="new">New from size</button>
+      <button data-act="image">Upload plan image</button>
+      <button data-act="sample">Sample plan</button>
+      <button data-act="site">Kak Botan site</button>
+      <button data-act="import">Open</button>
+      <button data-act="export">Save file</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="seg" id="viewSeg">
+      <button data-view="2d">2D plan</button>
+      <button data-view="split" class="on">Split</button>
+      <button data-view="3d">3D</button>
+    </div>
+    <button class="icon" data-act="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="icon" data-act="redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+  </header>
+
+  <aside class="left">
+    <div class="tools" id="tools">
+      <button data-tool="select" class="on" title="Select / move (V)"><i>⬚</i>Select</button>
+      <button data-tool="wall" title="Draw walls (type a length + Enter)"><i>▬</i>Wall</button>
+      <button data-tool="room" title="Drag a room (inner size)"><i>▢</i>Room</button>
+      <button data-tool="door" title="Click a wall"><i>◜</i>Door</button>
+      <button data-tool="window" title="Click a wall"><i>⊟</i>Window</button>
+      <button data-tool="slide" title="Sliding glass door"><i>⇹</i>Slider</button>
+      <button data-tool="measure" title="Measure (M)"><i>↔</i>Measure</button>
+      <button data-tool="walk" title="Click (and drag for direction) to walk from here"><i>👣</i>Walk here</button>
+    </div>
+    <div class="cat-head">
+      <input id="catSearch" placeholder="Search furniture…" />
+    </div>
+    <div class="catalog" id="catalog"></div>
+  </aside>
+
+  <main class="stage split" id="stage">
+    <section class="pane p2d" id="pane2d">
+      <canvas id="plan"></canvas>
+      <div class="underlay-bar" id="underlayBar">
+        <label><input type="checkbox" id="ulShow" /> Plan image</label>
+        <input type="range" id="ulOpacity" min="0" max="1" step="0.05" />
+        <button id="ulCalib" title="Drag along a known dimension, then type its real length">Set scale</button>
+        <button id="ulMove" title="Nudge the image">Move</button>
+      </div>
+      <div class="hint" id="hint2d"></div>
+    </section>
+    <section class="pane p3d" id="pane3d">
+      <div class="bar3d">
+        <div class="seg" id="modeSeg"><button data-mode="orbit" class="on">Dollhouse</button><button data-mode="walk">Walk</button></div>
+        <div class="seg" id="lightSeg"><button data-light="day" class="on">Day</button><button data-light="night">Night</button></div>
+        <button id="cutBtn" title="Cut walls at 1.25 m">Cut walls</button>
+        <button id="lblBtn" class="on">Labels</button>
+        <select id="styleSel"></select>
+        <button id="shotBtn" title="Save PNG">📷</button>
+      </div>
+      <div class="walkhelp">W A S D / arrows to move · drag to look · double-click floor to go there · Shift = run</div>
+    </section>
+  </main>
+
+  <aside class="right" id="props"></aside>
+
+  <div class="toast" id="toast"></div>
+  <dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+  <input type="file" id="fileImg" accept="image/*" hidden />
+  <input type="file" id="fileJson" accept=".json,application/json" hidden />
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
